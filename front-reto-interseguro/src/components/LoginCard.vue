@@ -7,7 +7,6 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'login-success', token: string): void
-  (e: 'update:apiBaseUrl', url: string): void
 }>()
 
 const username = ref('')
@@ -68,39 +67,13 @@ const handleLogin = async () => {
 
     <form @submit.prevent="handleLogin">
       <div class="form-group">
-        <label for="api-url">URL de la API Go</label>
-        <input
-          id="api-url"
-          type="text"
-          class="input-control"
-          :value="props.apiBaseUrl"
-          @input="$emit('update:apiBaseUrl', ($event.target as HTMLInputElement).value)"
-          required
-        />
-      </div>
-
-      <div class="form-group">
         <label for="username">Usuario</label>
-        <input
-          id="username"
-          type="text"
-          class="input-control"
-          v-model="username"
-          placeholder="admin"
-          required
-        />
+        <input id="username" type="text" class="input-control" v-model="username" placeholder="admin" required />
       </div>
 
       <div class="form-group">
         <label for="password">Contraseña</label>
-        <input
-          id="password"
-          type="password"
-          class="input-control"
-          v-model="password"
-          placeholder="••••••"
-          required
-        />
+        <input id="password" type="password" class="input-control" v-model="password" placeholder="••••••" required />
       </div>
 
       <button type="submit" class="btn" style="width: 100%; margin-top: 8px;" :disabled="loading">
